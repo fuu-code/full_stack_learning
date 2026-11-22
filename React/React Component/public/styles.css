@@ -1,3 +1,15 @@
 .heading {
   border: 5px solid black;
 }
+
+img {
+  width: 150px;
+  height: auto;
+  object-fit: cover;  /* Crops excess edges instead of stretching */
+  object-position: center; /* Keeps the center of the image visible */
+}
+
+.two-columns {
+  display: flex;
+  gap: 40px; /* Controls the space between the two columns */
+}
