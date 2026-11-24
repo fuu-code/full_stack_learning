@@ -22,7 +22,7 @@ function CardsLoop() {
   return (
   <div>
     {contacts.map((info) => (
-    <div className="card" key={info.name}>
+    <div className="card" key={info.id}>
         <div className="top" >
           <h2 className="name" >{info.name}</h2>
           <img className="circle-img"
