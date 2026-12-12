@@ -1,42 +1,44 @@
 import React, { useState } from "react";
+import ToDoItems from "./ToDoItem.jsx";
+import InputArea from "./InputArea.jsx";
 
-
-
-function App() { 
-  const [inputText, setInputText] = useState("")
+function App() {
   const [items, setItems] = useState([])
 
-  function handleChange(event) {
-    const newValue = event.target.value
-    setInputText(newValue)
-  }
-
-  function addItem() {
+  function addItem(inputText) {
     setItems(prevItems => {
       return [...prevItems, inputText]
     });  
   }
 
+  function deleteItem(id) {
+    setItems(prevItems => {
+      return prevItems.filter(
+        (items, index) => {
+          return index !== id;
+        } 
+      )
+    })
+  }
 
   return (
     <div className="container">
       <div className="heading">
         <h1>To-Do List</h1>
       </div>
-      <div className="form">
-        <input 
-          type="text" 
-          value={inputText}
-          onChange={handleChange}
-        />
-        <button onClick={addItem}>
-          <span>Add</span>
-        </button>
-      </div>
+      <InputArea 
+        onAdd={addItem}
+  
+      />
       <div>
         <ul >
-          {items.map(data => 
-            <li>{data}</li>
+          {items.map((data, index) => 
+            <ToDoItems
+              key={index} 
+              id={index}
+              text={data}
+              onChecked={deleteItem}
+            />
           )}
         </ul>
       
