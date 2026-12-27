@@ -1,6 +1,5 @@
 
 let myName: string = "Billy"
-
 let numberOfWheels: number = 4
 let isStudent: boolean = false
 
@@ -45,10 +44,13 @@ displayInfo(person2)
 // to run typescript or .ts file
 // in terminal put >    node index.ts
 
-
 let people: Person[] = [person1, person2]
 
+type User = {
+  name: string,
+  role: "guest" | "member" | "admin"
+}
 
+type UserRole = "guest" | "member" | "admin"
 
-
-
+let userRole: UserRole = "member"

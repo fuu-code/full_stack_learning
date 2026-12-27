@@ -1,5 +1,6 @@
 
 type Pizza = {
+  id: number
   name: string, 
   price: number
 }
@@ -7,15 +8,17 @@ type Pizza = {
 type Order = {
   id: number,
   pizza: Pizza,
-  status: string
+  status: "ordered" | "completed"
 }
 
+type Status = "ordered" | "completed"
 
-const menu = [
-  {name: "Margherita", price: 8},
-  {name: "Pepperoni", price: 10},
-  {name: "Hawaiian", price: 10},
-  {name: "Cheese", price: 9},
+
+const menu: Pizza[] = [
+  { id: 1, name: "Margherita", price: 8},
+  { id: 2, name: "Pepperoni", price: 10},
+  { id: 3, name: "Hawaiian", price: 10},
+  { id: 4, name: "Cheese", price: 9},
 ]
 
 let nextOrderId = 0
@@ -34,7 +37,7 @@ function placeOrder(pizzaName: string) {
     return
   }
   cashInRegister += selectedPizza.price
-  const newOrder = { id: nextOrderId++, pizza: selectedPizza, status: "ordered"}
+  const newOrder: Order = { id: nextOrderId++, pizza: selectedPizza, status: "ordered"}
   orderQueue.push(newOrder)
   return newOrder
 }
@@ -49,14 +52,32 @@ function completeOrder(orderId: number) {
   return selectedOrder
 }
 
+export function getPizzaDetail(identifier: string | number): Pizza | undefined {
+  // const foundPizza = menu.find(item => item.name === identifier || item.id === identifier)
+  if (typeof identifier === "string") {
+    return menu.find(pizza => pizza.name.toLowerCase() === identifier.toLowerCase())
+  } else if (typeof identifier === "number") {
+    return menu.find(pizza => pizza.id === identifier)
+  } else {
+    throw new TypeError("Parameter `identifier` must be either a string or number")
+  }
+}
 
-addNewPizza({ name: "Spinach", price: 10 })
-addNewPizza({ name: "BBQ", price: 9 })
-addNewPizza({ name: "Bacon", price: 11 })
+addNewPizza({ id: 5, name: "Spinach", price: 10 })
+addNewPizza({ id: 6, name: "BBQ", price: 9 })
+addNewPizza({ id: 7, name: "Bacon", price: 11 })
 
-placeOrder("Spinach")
-completeOrder(1)
 
-console.log("Menu", menu);
-console.log("Cash in reg", cashInRegister);
-console.log("Order Queue", orderQueue);
+// placeOrder("Spinach")
+// completeOrder(1)
+
+// console.log("Menu", menu);
+// console.log("Cash in reg", cashInRegister);
+// console.log("Order Queue", orderQueue);
+
+
+
+
+
+
+
