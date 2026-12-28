@@ -1,3 +1,14 @@
+let nextOrderId = 1
+let nextPizzaId = 1
+let cashInRegister = 100
+const orderQueue: Order[] = []
+
+const menu: Pizza[] = [
+  { id: nextPizzaId++, name: "Margherita", price: 8},
+  { id: nextPizzaId++, name: "Pepperoni", price: 10},
+  { id: nextPizzaId++, name: "Hawaiian", price: 10},
+  { id: nextPizzaId++, name: "Cheese", price: 9},
+]
 
 type Pizza = {
   id: number
@@ -14,23 +25,17 @@ type Order = {
 type Status = "ordered" | "completed"
 
 
-const menu: Pizza[] = [
-  { id: 1, name: "Margherita", price: 8},
-  { id: 2, name: "Pepperoni", price: 10},
-  { id: 3, name: "Hawaiian", price: 10},
-  { id: 4, name: "Cheese", price: 9},
-]
-
-let nextOrderId = 0
-let cashInRegister = 100
-const orderQueue: Order[] = []
-
-
-function addNewPizza(pizzaObj: Pizza) {
+function addNewPizza(pizzaObj: Pizza): void {
+  pizzaObj.id = nextPizzaId++,
   menu.push(pizzaObj)
 }
 
-function placeOrder(pizzaName: string) {
+addNewPizza({ id: nextPizzaId++, name: "Spinach", price: 10 })
+addNewPizza({ id: nextPizzaId++, name: "BBQ", price: 9 })
+addNewPizza({ id: nextPizzaId++, name: "Bacon", price: 11 })
+
+
+function placeOrder(pizzaName: string): Order | undefined {
   const selectedPizza = menu.find(pizza => pizza.name.toLowerCase() === pizzaName.toLowerCase())
   if (!selectedPizza) {
     console.error(`${pizzaName} does not exist in the menu`)
@@ -42,7 +47,7 @@ function placeOrder(pizzaName: string) {
   return newOrder
 }
 
-function completeOrder(orderId: number) {
+function completeOrder(orderId: number): Order | undefined {
   const selectedOrder = orderQueue.find(id => id.id === orderId)
   if (!selectedOrder) {
     console.error("unable to complete order")
@@ -63,17 +68,14 @@ export function getPizzaDetail(identifier: string | number): Pizza | undefined {
   }
 }
 
-addNewPizza({ id: 5, name: "Spinach", price: 10 })
-addNewPizza({ id: 6, name: "BBQ", price: 9 })
-addNewPizza({ id: 7, name: "Bacon", price: 11 })
 
 
 // placeOrder("Spinach")
 // completeOrder(1)
 
-// console.log("Menu", menu);
-// console.log("Cash in reg", cashInRegister);
-// console.log("Order Queue", orderQueue);
+console.log("Menu", menu);
+console.log("Cash in reg", cashInRegister);
+console.log("Order Queue", orderQueue);
 
 
 

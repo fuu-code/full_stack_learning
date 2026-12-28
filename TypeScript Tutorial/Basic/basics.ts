@@ -41,16 +41,67 @@ function displayInfo(person: Person) {
 }
 displayInfo(person2)
 
+let people: Person[] = [person1, person2]
+
 // to run typescript or .ts file
 // in terminal put >    node index.ts
 
-let people: Person[] = [person1, person2]
+
+
+
+
+
+
+type UserRole = "guest" | "member" | "admin" | "contributor"
 
 type User = {
-  name: string,
-  role: "guest" | "member" | "admin"
+  id: number
+  username: string,
+  role: "guest" | "member" | "admin" | "contributor"
+}
+// utility types partially updating information
+type UpdatedUser = Partial<User>
+
+let nextUserId = 1
+
+const users: User[] = [
+  {id: nextUserId++, username: "john_doe", role: "member"},
+  {id: nextUserId++, username: "jane_smith", role: "contributor"},
+]
+
+function updateUser(id: number, updates: UpdatedUser ) {
+  const foundUser = users.find(user => user.id === id)
+  if (!foundUser) {
+    console.error("User not found")
+    return
+  }
+  Object.assign(foundUser, updates)
 }
 
-type UserRole = "guest" | "member" | "admin"
+updateUser(1, { username: "new_john_doe" });
+updateUser(4, { role: "contributor" })
 
-let userRole: UserRole = "member"
+
+// Omit Type
+function addNewUsers(newUser: Omit<User, "id" >): User {
+  const user: User = {
+    id:nextUserId++,
+    ...newUser
+  };
+  users.push(user)
+  return user
+}
+
+addNewUsers({username: "charlie_brown", role: "member" })
+
+console.log(users);
+
+
+// any value / optional temporary use DON'T USE production
+
+// let value: any = 5
+// value.toLowerCase()
+// value = "hi"
+// console.log(value);
+
+
