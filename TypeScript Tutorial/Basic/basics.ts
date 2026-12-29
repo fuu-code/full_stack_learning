@@ -39,7 +39,7 @@ let person2: Person = {
 function displayInfo(person: Person) {
   console.log(`${person.name} lives at ${person.address?.street}`)
 }
-displayInfo(person2)
+// displayInfo(person2)
 
 let people: Person[] = [person1, person2]
 
@@ -79,7 +79,7 @@ function updateUser(id: number, updates: UpdatedUser ) {
 }
 
 updateUser(1, { username: "new_john_doe" });
-updateUser(4, { role: "contributor" })
+updateUser(2, { role: "admin" })
 
 
 // Omit Type
@@ -93,8 +93,8 @@ function addNewUsers(newUser: Omit<User, "id" >): User {
 }
 
 addNewUsers({username: "charlie_brown", role: "member" })
+// console.log(users);
 
-console.log(users);
 
 
 // any value / optional temporary use DON'T USE production
@@ -105,3 +105,15 @@ console.log(users);
 // console.log(value);
 
 
+
+const gameScores = [14, 21, 33, 42, 59]
+const favoriteThings = ["raindrops roses", "bright kettles", "warm mittens"];
+const voters = [{ name: "Alice", age: 42 }, { name: "Bob", age: 77 }]
+
+function getLastItem<T>(array: T[]): T | undefined {
+  return array[array.length - 1]
+}
+
+console.log(getLastItem(gameScores));
+console.log(getLastItem(favoriteThings));
+console.log(getLastItem(voters));

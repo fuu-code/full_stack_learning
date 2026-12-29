@@ -11,12 +11,12 @@ const menu: Pizza[] = [
 ]
 
 type Pizza = {
-  id: number
+  id: number,
   name: string, 
   price: number
 }
 
-type Order = {
+type Order =  {
   id: number,
   pizza: Pizza,
   status: "ordered" | "completed"
@@ -25,15 +25,33 @@ type Order = {
 type Status = "ordered" | "completed"
 
 
-function addNewPizza(pizzaObj: Pizza): void {
-  pizzaObj.id = nextPizzaId++,
+function addNewPizza(newPizza: Omit<Pizza, "id">): Pizza {
+  const pizzaObj: Pizza ={
+    id: nextPizzaId++,
+    ...newPizza
+  }
   menu.push(pizzaObj)
+  return pizzaObj
 }
 
-addNewPizza({ id: nextPizzaId++, name: "Spinach", price: 10 })
-addNewPizza({ id: nextPizzaId++, name: "BBQ", price: 9 })
-addNewPizza({ id: nextPizzaId++, name: "Bacon", price: 11 })
 
+// Generic Type practice
+// function addToArray<T>(array: T[], item: T): T[] {
+//   array.push(item);
+//   return array
+// }
+
+// addToArray<Pizza>(menu, {id: nextPizzaId++, name: "Spinach Cheese", price: 10})
+// addToArray<Order>(orderQueue, {id: nextPizzaId++, pizza: menu[2], status: "completed"})
+
+
+
+
+
+
+addNewPizza({ name: "Spinach", price: 10 })
+addNewPizza({ name: "BBQ", price: 9 })
+addNewPizza({ name: "Bacon", price: 11 })
 
 function placeOrder(pizzaName: string): Order | undefined {
   const selectedPizza = menu.find(pizza => pizza.name.toLowerCase() === pizzaName.toLowerCase())
